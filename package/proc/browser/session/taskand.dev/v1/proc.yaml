@@ -13,8 +13,14 @@ runtimes:
   - kind: remote
     via: "wss://browserbase.taskand"
     capabilities: [cookies, screenshots, dom]
+  - kind: twin
+    via: "docker"
+    image: "${TWIN_IMAGE:-clonerd/novnc-chrome}"
+    adapter: "${TASKAND_TWIN_ADAPTER:-twin-adapter.mjs}"
+    capabilities: [cookies, novnc, kvm, cdp, token-mint]
 session:
   scheme: "session://browser/<id>"
   lifecycle: "start -> navigate -> stop"
+  grant: "proc://taskand.dev/browser/grant/v1"
   credential: { via: broker, purposeScoped: true, neverInJson: true }
 grants: { run: [start-session], observe: [read-session-status] }
