@@ -38,6 +38,7 @@
           "app/**",
           "lib/**",
           "packages/**",
+          "package/**",
           "test/**",
           "tests/**"
         ]
