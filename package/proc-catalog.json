@@ -1,7 +1,7 @@
 {
   "version": 1,
   "standard": "taskand-v1.0",
-  "generatedAt": "2026-12-05T21:08:35.967Z",
+  "generatedAt": "2026-12-05T21:21:41.417Z",
   "bindings": [
     {
       "uri": "proc://taskand.dev/flow/login/v1",
@@ -37,6 +37,13 @@
       "binSha256": "9ff9f55c1e233be31fd9cb8ce2a38743e0bf16e152f4840d70025a4e74e9f4c4",
       "yamlSha256": "f0bd94248bee5a11edc1c020528a2b0e9b85f5cdf1ab5d59131ea9979097485d",
       "testSha256": "4434690845f7f34c4ef1a8b38cab9bc9393afe12faffa6d4b50ce503064d1480"
+    },
+    {
+      "uri": "proc://taskand.dev/connector/agy/token/v1",
+      "path": "proc/connector/agy/token/taskand.dev/v1",
+      "binSha256": "8130293b8786b913a667fb665a91dde04327efaf47f6fd5120727de173ea2f78",
+      "yamlSha256": "4d824f8aa828401a78cd7e394e33a322a30e876ec80dc1f0d4519e06511c382c",
+      "testSha256": "815700c3f6bac05ec98b7df808f1b77c65e061024bffe8d6a1a7c88a0af6a4ed"
     }
   ]
 }
