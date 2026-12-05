@@ -1,0 +1,15 @@
+uri: proc://taskand.dev/browser/grant/v1
+interface:
+  stdin: urn:taskand:schema:browser-grant-request:v1
+  stdout: urn:taskand:schema:browser-grant:v1
+  exit: { 0: ok, 1: fail-closed, 2: kontrakt }
+runtimes:
+  - kind: node
+    bin: bin.mjs
+    engines: ">=20"
+session:
+  scheme: "grant://browser/<id>"
+  lifecycle: "mint -> redeem -> revoke"
+  scope: "scope://<domain>/<organization>/<project>"
+  credential: { via: broker, purposeScoped: true, neverInJson: true }
+grants: { run: [mint-session-grant], observe: [read-grant-status] }

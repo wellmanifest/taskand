@@ -1,7 +1,7 @@
 {
   "version": 1,
   "standard": "taskand-v1.0",
-  "generatedAt": "2026-09-12T13:24:29.086Z",
+  "generatedAt": "2026-12-05T21:08:35.967Z",
   "bindings": [
     {
       "uri": "proc://taskand.dev/flow/login/v1",
@@ -13,9 +13,9 @@
     {
       "uri": "proc://taskand.dev/browser/session/v1",
       "path": "proc/browser/session/taskand.dev/v1",
-      "binSha256": "f34472827eab3608b5ff12d81cbfd1e84892e1767916e68d7fa209b421b3d13e",
-      "yamlSha256": "237f84cf5ea7e24ef7080199f727916bf57c2fac52a799c516e77c592f8b694b",
-      "testSha256": "e2c2df56218e1a58f4c0708880d24cbfe86dc155b2f451b86f8c72d9594d5c9b"
+      "binSha256": "dfd1bbd377063d52774d7a9a51baec487bf83d530581a36c1fb2157797b0416e",
+      "yamlSha256": "ece8399af1cd1f3133092b868a0f48bd194b26239cf404dfb80153af8bc1cb3c",
+      "testSha256": "2192f3050acb974b82a1da5a9140c54728dc1593d9e3dfc79bf2b95f52eecd4d"
     },
     {
       "uri": "proc://taskand.dev/web/navigate/v1",
@@ -30,6 +30,13 @@
       "binSha256": "48a9416c59978131e332b7cab7b7336baa9ac884b79ea68b8d31e8322ecb2dc5",
       "yamlSha256": "9c1fd28e49b52e5568065b557968006839fbab00a84b92b2c63eeb6f5351242a",
       "testSha256": "8caaa5f7537145adf5185b453a53415dfe14c4bfd315f6df8a229f485fd0c1a2"
+    },
+    {
+      "uri": "proc://taskand.dev/browser/grant/v1",
+      "path": "proc/browser/grant/taskand.dev/v1",
+      "binSha256": "9ff9f55c1e233be31fd9cb8ce2a38743e0bf16e152f4840d70025a4e74e9f4c4",
+      "yamlSha256": "f0bd94248bee5a11edc1c020528a2b0e9b85f5cdf1ab5d59131ea9979097485d",
+      "testSha256": "4434690845f7f34c4ef1a8b38cab9bc9393afe12faffa6d4b50ce503064d1480"
     }
   ]
 }
