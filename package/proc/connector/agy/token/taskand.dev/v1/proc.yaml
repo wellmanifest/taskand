@@ -1,0 +1,20 @@
+uri: proc://taskand.dev/connector/agy/token/v1
+interface:
+  stdin: urn:taskand:schema:connector-request:v1
+  stdout: urn:taskand:schema:connector-artifact:v1
+  exit: { 0: ok, 1: fail-closed, 2: kontrakt }
+runtimes:
+  - kind: node
+    bin: bin.mjs
+    engines: ">=20"
+  - kind: twin-adapter
+    adapter: "${TASKAND_AGY_ADAPTER:-premote}"
+    capabilities: [token-mint, quota]
+session:
+  requires: "session://browser/<id>"
+  scope: "scope://<domain>/<organization>/<project>"
+  credential: { via: broker, purposeScoped: true, neverInJson: true }
+artifact:
+  scheme: "artifact:<name>@sha256:<sha256>"
+  neverInJson: true
+grants: { run: [mint-agent-token], observe: [read-quota] }
