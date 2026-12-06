@@ -11,5 +11,6 @@ session:
   scheme: "grant://browser/<id>"
   lifecycle: "mint -> redeem -> revoke"
   scope: "scope://<domain>/<organization>/<project>"
+  service: "service://<domain>/<organization>/<project>/<service>"
   credential: { via: broker, purposeScoped: true, neverInJson: true }
 grants: { run: [mint-session-grant], observe: [read-grant-status] }
