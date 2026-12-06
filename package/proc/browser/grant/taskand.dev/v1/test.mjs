@@ -45,4 +45,29 @@ ok(run({ action: 'mint', sessionId: session, scope, ttl: 5 }).status === 2, 'ttl
 ok(run({ action: 'mint', sessionId: session, scope, ttl: 9999 }).status === 2, 'ttl above 3600 must exit 2');
 ok(run().status === 2, 'empty input must exit 2');
 
-console.log('grant/v1: 10 assertions OK');
+// 6. a grant may name the service it exposes, not only the project
+const service = 'service://personauth/heyasa/prod/docs';
+const scoped = run({ action: 'mint', sessionId: session, scope, service, ttl: 120 });
+ok(scoped.status === 0, 'mint with service should succeed: ' + scoped.err);
+const scopedGrant = JSON.parse(scoped.out);
+ok(scopedGrant.service === service, 'mint must echo the service reference');
+ok(!('tokenSha256' in scopedGrant), 'the value behind the reference must never travel');
+
+const scopedStatus = JSON.parse(run({ action: 'status', grantId: scopedGrant.grantId }).out);
+ok(scopedStatus.service === service, 'status must report the service reference');
+
+const scopedRedeemOut = run({ action: 'redeem', grantId: scopedGrant.grantId });
+ok(scopedRedeemOut.status === 0, 'redeem with service should succeed: ' + scopedRedeemOut.err);
+ok(JSON.parse(scopedRedeemOut.out).service === service, 'redeem must echo the service reference');
+
+// 7. the service grammar is enforced, and omitting it stays valid
+ok(run({ action: 'mint', sessionId: session, scope, service: 'service://personauth/heyasa/prod' }).status === 2,
+  'a scope is not a service reference (3 segments)');
+ok(run({ action: 'mint', sessionId: session, scope, service: 'service://personauth/heyasa/prod/Docs' }).status === 2,
+  'uppercase service segment must exit 2');
+ok(run({ action: 'mint', sessionId: session, scope, service: 'docs' }).status === 2,
+  'a bare name must exit 2');
+const plain = JSON.parse(run({ action: 'mint', sessionId: session, scope, ttl: 120 }).out);
+ok(plain.service === undefined, 'service stays optional');
+
+console.log('grant/v1: 18 assertions OK');

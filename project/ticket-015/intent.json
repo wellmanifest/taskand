@@ -1,0 +1,93 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-015",
+  "summary": "Carry a service reference on a browser grant",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-015/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "package/proc/browser/grant/taskand.dev/v1/**",
+    "package/proc-catalog.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "8ae70327650e5ccb6535c6b63134e3199d4c594b",
+    "targetBranch": "main",
+    "outcome": "Let a browser grant name the service it exposes with a service:// reference, so a consumer learns which running unit it may reach and not only which project, without any secret value crossing the JSON boundary.",
+    "nonGoals": [
+      "Answering the service, brokering traffic or persisting the reference beyond the grant record",
+      "Changing the scope grammar or the session scheme",
+      "Repairing the stale proc list inside operations/catalog.mjs (separate integration ticket)"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add an optional service field validated by the same four-segment grammar prepanel enforces, persist it on the existing grant record and echo it on mint, redeem and status; omitting it keeps the previous behaviour unchanged.",
+      "components": [
+        {
+          "name": "browser-grant-proc",
+          "paths": [
+            "package/proc/browser/grant/taskand.dev/v1/bin.mjs",
+            "package/proc/browser/grant/taskand.dev/v1/proc.yaml",
+            "package/proc/browser/grant/taskand.dev/v1/test.mjs",
+            "package/proc-catalog.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Optional service://<domain>/<organization>/<project>/<service> on grant mint; echoed by mint, redeem and status"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Ignore the field; records without service keep working because it is optional."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "cd package && node proc/browser/grant/taskand.dev/v1/test.mjs"
+        ],
+        "evidence": "18 assertions: echo on mint/redeem/status, three rejection cases, optional when absent, no value behind the reference"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "make test"
+        ],
+        "evidence": "bundle-check, conformance of every proc suite and 50 unit tests pass"
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "Managed governance gate PASS before the push"
+      }
+    ]
+  }
+}
