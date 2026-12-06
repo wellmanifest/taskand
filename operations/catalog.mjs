@@ -1,14 +1,7 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join, posix, resolve } from 'node:path';
-
-const procs = [
-  { uri: 'proc://taskand.dev/flow/login/v1', path: 'proc/flow/login/taskand.dev/v1' },
-  { uri: 'proc://taskand.dev/browser/session/v1', path: 'proc/browser/session/taskand.dev/v1' },
-  { uri: 'proc://taskand.dev/web/navigate/v1', path: 'proc/web/navigate/taskand.dev/v1' },
-  { uri: 'proc://taskand.dev/web/analyze/v1', path: 'proc/web/analyze/taskand.dev/v1' }
-];
+import { join, posix, relative, resolve, sep } from 'node:path';
 
 const args = process.argv.slice(2);
 const updateMode = args.includes('--generate');
@@ -31,7 +24,38 @@ function resolveBindingDir(relPath) {
   return join(pkgDir, relPath);
 }
 
+// Lista procesów jest wyprowadzana z systemu plików. Ręczna lista czterech
+// wpisów po cichu wyrzucała z katalogu procesy dodane później.
+function discoverProcs(root) {
+  const found = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.name === 'proc.yaml') {
+        const uri = /^uri:\s*(\S+)\s*$/m.exec(readFileSync(full, 'utf8'))?.[1];
+        const relPath = relative(root, dir).split(sep).join('/');
+        if (uri && relPath.startsWith('proc/')) found.push({ uri, path: relPath });
+      }
+    }
+  };
+  const procRoot = join(root, 'proc');
+  if (existsSync(procRoot)) walk(procRoot);
+  return found.sort((left, right) => left.path.localeCompare(right.path));
+}
+
 if (updateMode || (!verifyOnly && !existsSync(catalogPath))) {
+  const procs = discoverProcs(pkgDir);
+  if (existsSync(catalogPath)) {
+    const previous = JSON.parse(readFileSync(catalogPath, 'utf8')).bindings || [];
+    const discovered = new Set(procs.map(p => p.path));
+    const missing = previous.filter(b => !discovered.has(b.path));
+    if (missing.length > 0) {
+      console.error('✗ Odmowa zapisu katalogu: skan nie zawiera wiązań ' + missing.map(b => b.path).join(', '));
+      process.exit(2);
+    }
+  }
   const catalog = {
     version: 1,
     standard: 'taskand-v1.0',

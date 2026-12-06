@@ -1,0 +1,90 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-016",
+  "summary": "Derive the proc catalog from the filesystem and refuse to drop bindings",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-016/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/catalog.mjs",
+    "bundle.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "8ae70327650e5ccb6535c6b63134e3199d4c594b",
+    "targetBranch": "main",
+    "outcome": "Make the proc catalog generator derive its list from the filesystem and refuse to write a catalog that would drop an existing binding, so a stale hand-written list can no longer shrink coverage silently.",
+    "nonGoals": [
+      "Regenerating or reordering package/proc-catalog.json in this ticket",
+      "Changing the digest algorithm or the verify mode semantics",
+      "Touching any proc implementation"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 2,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Discover bindings by walking package/proc for proc.yaml and reading its uri, then compare against the existing catalog and exit 2 before writing when the scan lost a binding; bundle.json is regenerated because it pins the generator itself.",
+      "components": [
+        {
+          "name": "proc-catalog-generator",
+          "paths": [
+            "operations/catalog.mjs",
+            "bundle.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore the previous generator; no catalog content is changed by this ticket."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "node operations/catalog.mjs --generate package",
+          "node operations/catalog.mjs --verify package"
+        ],
+        "evidence": "Generation now reports six processes and verification passes"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "node operations/catalog.mjs --generate /tmp/pkg-guard"
+        ],
+        "evidence": "A copy with one proc removed exits 2 and names the missing binding, leaving the file untouched"
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "make test"
+        ],
+        "evidence": "bundle-check, conformance and 50 unit tests pass"
+      }
+    ]
+  }
+}
