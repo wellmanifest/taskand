@@ -1,4 +1,4 @@
-# Indeks dokumentacji standardu taskand 1.1.1
+# Indeks dokumentacji standardu taskand 1.1.2
 
 - [Taskand i istniejące MCP](INFORMATION/TASKAND_MCP_REUSE.md) — kierunki integracji, konkretne narzędzia i granice pilotażu.
 - [Stabilny runtime MCP](INFORMATION/MCP_RUNTIME_RELIABILITY.md) — instalacja, diagnostyka, odbiór i lokalna bramka Docs.
