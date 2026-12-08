@@ -1,0 +1,80 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-018",
+  "summary": "Bump wellmanifest/taskand version to 1.1.2",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-018/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "VERSION",
+    "bundle.json",
+    "docs/README.md",
+    "policy.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "697ead8f3dd39c70f527e9ed4d16a1e062f41d62",
+    "targetBranch": "main",
+    "outcome": "Bump wellmanifest/taskand standard metadata and bundle from 1.1.1 to 1.1.2.",
+    "nonGoals": [
+      "Do not modify schemas, procurement behavior, or conformance rules"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 4,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Advance VERSION, policy.json, docs/README.md, and regenerate bundle.json checksums to 1.1.2.",
+      "components": [
+        {
+          "name": "release-version-sync",
+          "paths": [
+            "VERSION",
+            "policy.json",
+            "bundle.json",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert commit to restore 1.1.1."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 operations/bundle.py --check",
+          "./project/governance-check.sh --base origin/main",
+          "wellman check --root .",
+          "pytest -q"
+        ],
+        "evidence": "Bundle parity, governance gate, wellman check, and pytest suite pass."
+      }
+    ]
+  }
+}
