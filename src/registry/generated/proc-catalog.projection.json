@@ -1,0 +1,80 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:7095a665f33f933cd62688912faf00e91138c224743fabf5a0925e0f85c93ab4",
+      "effects": [
+        "read"
+      ],
+      "id": "proc://taskand.dev/browser/grant/v1",
+      "source_id": "PROC_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "package/proc-catalog.json",
+      "uri": "proc://taskand.dev/browser/grant/v1"
+    },
+    {
+      "content_sha256": "sha256:7095a665f33f933cd62688912faf00e91138c224743fabf5a0925e0f85c93ab4",
+      "effects": [
+        "read"
+      ],
+      "id": "proc://taskand.dev/browser/session/v1",
+      "source_id": "PROC_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "package/proc-catalog.json",
+      "uri": "proc://taskand.dev/browser/session/v1"
+    },
+    {
+      "content_sha256": "sha256:7095a665f33f933cd62688912faf00e91138c224743fabf5a0925e0f85c93ab4",
+      "effects": [
+        "read"
+      ],
+      "id": "proc://taskand.dev/connector/agy/token/v1",
+      "source_id": "PROC_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "package/proc-catalog.json",
+      "uri": "proc://taskand.dev/connector/agy/token/v1"
+    },
+    {
+      "content_sha256": "sha256:7095a665f33f933cd62688912faf00e91138c224743fabf5a0925e0f85c93ab4",
+      "effects": [
+        "read"
+      ],
+      "id": "proc://taskand.dev/flow/login/v1",
+      "source_id": "PROC_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "package/proc-catalog.json",
+      "uri": "proc://taskand.dev/flow/login/v1"
+    },
+    {
+      "content_sha256": "sha256:7095a665f33f933cd62688912faf00e91138c224743fabf5a0925e0f85c93ab4",
+      "effects": [
+        "read"
+      ],
+      "id": "proc://taskand.dev/web/analyze/v1",
+      "source_id": "PROC_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "package/proc-catalog.json",
+      "uri": "proc://taskand.dev/web/analyze/v1"
+    },
+    {
+      "content_sha256": "sha256:7095a665f33f933cd62688912faf00e91138c224743fabf5a0925e0f85c93ab4",
+      "effects": [
+        "read"
+      ],
+      "id": "proc://taskand.dev/web/navigate/v1",
+      "source_id": "PROC_BINDINGS",
+      "source_kind": "uri-function",
+      "source_path": "package/proc-catalog.json",
+      "uri": "proc://taskand.dev/web/navigate/v1"
+    }
+  ],
+  "entry_count": 6,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "TASKAND_PROC_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "src/registry/proc-catalog.registry.policy",
+  "spec_sha256": "sha256:477ea88c70c91451b63f66f722cb3aceb57bf7459782c7cd5152b31d22e3add7",
+  "target_schema": "wellmanifest.mcp/registry/v1",
+  "ttl": null
+}

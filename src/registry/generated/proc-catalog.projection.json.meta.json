@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:92b70b44a42d539ca19b9f4bedc40e461b7e56f42b5160aea06e6e6dfdd79d58",
+  "entryCount": 6,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:140b1f63882ddcb318862745aa2e0a35344f41f2c2abb377bac2d649bc98977c",
+      "format": "toon@1",
+      "path": "src/registry/generated/proc-catalog.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "TASKAND_PROC_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:13db569d966c52287c3f69a81648863e2185f3765999defe760047d8ce975978",
+  "source": "src/registry/proc-catalog.registry.policy",
+  "specSha256": "sha256:477ea88c70c91451b63f66f722cb3aceb57bf7459782c7cd5152b31d22e3add7",
+  "target": "src/registry/generated/proc-catalog.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.mcp/registry/v1"
+}
