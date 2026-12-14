@@ -1,0 +1,8 @@
+# wellmanifest.registry/toon@1 projection=TASKAND_PROC_V1 schema=wellmanifest.mcp/registry/v1
+entries[6]{id,uri,source_kind,effects}:
+  proc://taskand.dev/browser/grant/v1,proc://taskand.dev/browser/grant/v1,uri-function,read
+  proc://taskand.dev/browser/session/v1,proc://taskand.dev/browser/session/v1,uri-function,read
+  proc://taskand.dev/connector/agy/token/v1,proc://taskand.dev/connector/agy/token/v1,uri-function,read
+  proc://taskand.dev/flow/login/v1,proc://taskand.dev/flow/login/v1,uri-function,read
+  proc://taskand.dev/web/analyze/v1,proc://taskand.dev/web/analyze/v1,uri-function,read
+  proc://taskand.dev/web/navigate/v1,proc://taskand.dev/web/navigate/v1,uri-function,read
