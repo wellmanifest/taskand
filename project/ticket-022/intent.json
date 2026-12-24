@@ -1,0 +1,77 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-022",
+  "summary": "Add staging plan to process URI receipt adapter (TK-01)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-022/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/plan_adapter.py",
+    "operations/staging-step-receipt.v1.json",
+    "tests/test_standard.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "b18f47973f91a25d5a3e3439b846eeef380d575a",
+    "targetBranch": "main",
+    "outcome": "Add effect-free staging plan to proc:// URI receipt adapter blocking missing approval/evidence and refusing non-simulation execution (TK-01).",
+    "nonGoals": [
+      "No live LLM calls, network dispatch, runtime deployment, or authority escalation."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add effect-free staging plan to proc:// URI receipt adapter blocking missing approval/evidence and refusing non-simulation execution (TK-01).",
+      "components": [
+        {
+          "name": "operations",
+          "paths": [
+            "operations/plan_adapter.py",
+            "operations/staging-step-receipt.v1.json",
+            "tests/test_standard.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add operations/plan_adapter.py (adapt_staging_plan) and operations/staging-step-receipt.v1.json outside normative bundle schemas."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "make test"
+        ],
+        "evidence": "tests/test_standard.py"
+      }
+    ]
+  }
+}
