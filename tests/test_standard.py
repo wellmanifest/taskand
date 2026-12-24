@@ -438,5 +438,52 @@ class DeliveryAdmission(DeliveryAdmissionBase):
             )
 
 
+class StagingPlanAdapterTests(unittest.TestCase):
+    def _plan(self) -> dict[str, Any]:
+        digest = "sha256:" + "a" * 64
+        return {
+            "stepId": "staging-step-01",
+            "environment": "staging",
+            "processUri": "proc://taskand.dev/staging/smoke/v1",
+            "planDigest": digest,
+            "mode": "simulate",
+            "approval": {
+                "approved": True,
+                "approver": "human:owner",
+                "approvedAt": "2026-12-24T08:00:00Z",
+                "planDigest": digest,
+            },
+            "evidence": [{"ref": "artifact:sha256:smoke", "sha256": "b" * 64}],
+        }
+
+    def test_blocks_missing_approval_evidence_and_non_simulation(self) -> None:
+        from operations.plan_adapter import adapt_staging_plan
+
+        now = "2026-12-24T08:05:00Z"
+        no_app = self._plan()
+        no_app["approval"] = None
+        res_app = adapt_staging_plan(no_app, now=now)
+        self.assertEqual((res_app["status"], res_app["promotionAllowed"], res_app["diagnostic"]), ("BLOCKED", False, "TKD-PLAN-APPROVAL"))
+
+        no_ev = self._plan()
+        no_ev["evidence"] = []
+        res_ev = adapt_staging_plan(no_ev, now=now)
+        self.assertEqual((res_ev["status"], res_ev["promotionAllowed"], res_ev["diagnostic"]), ("BLOCKED", False, "TKD-PLAN-EVIDENCE"))
+
+        apply_mode = self._plan()
+        apply_mode["mode"] = "apply"
+        res_apply = adapt_staging_plan(apply_mode, now=now)
+        self.assertEqual((res_apply["status"], res_apply["executed"], res_apply["diagnostic"]), ("BLOCKED", False, "TKD-PLAN-SIMULATION-ONLY"))
+
+        ok = adapt_staging_plan(self._plan(), now=now)
+        self.assertEqual((ok["status"], ok["executed"], ok["effects"], ok["grantsAccess"], ok["grantsAuthority"]), ("SIMULATED", False, [], False, False))
+        self.assertTrue(ok["promotionAllowed"])
+        self.assertEqual(ok, adapt_staging_plan(self._plan(), now=now))
+        with self.assertRaises(ValueError):
+            bad = self._plan()
+            bad["processUri"] = "https://example.test/not-proc"
+            adapt_staging_plan(bad, now=now)
+
+
 if __name__ == "__main__":
     unittest.main()
