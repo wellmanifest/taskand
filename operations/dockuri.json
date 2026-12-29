@@ -1,0 +1,113 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-taskand",
+  "repository": "https://github.com/wellmanifest/taskand",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "evaluate_delivery",
+      "name": "evaluate_delivery",
+      "uri": "proc://wellmanifest-taskand/delivery/evaluate/v1",
+      "desc": "Evaluate a taskand delivery observation read-only without mutating state.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/delivery.py:evaluate",
+      "tags": ["taskand", "delivery", "evaluate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["observation", "now"],
+        "properties": {
+          "observation": {"type": "object"},
+          "now": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "recovery_route",
+      "name": "recovery_route",
+      "uri": "proc://wellmanifest-taskand/delivery/recovery-route/v1",
+      "desc": "Compute the deterministic recovery route for a taskand delivery incident.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/delivery.py:recovery_route",
+      "tags": ["taskand", "delivery", "recovery"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["incident", "current"],
+        "properties": {
+          "incident": {"type": "object"},
+          "current": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    },
+    {
+      "id": "parse_timestamp",
+      "name": "parse_timestamp",
+      "uri": "proc://wellmanifest-taskand/delivery/timestamp/v1",
+      "desc": "Parse a strict RFC 3339 timestamp string into a UTC datetime.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/delivery.py:timestamp",
+      "tags": ["taskand", "delivery", "timestamp"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "validate_schema",
+      "name": "validate_schema",
+      "uri": "proc://wellmanifest-taskand/delivery/validate/v1",
+      "desc": "Validate a JSON value fail-closed against a taskand JSON Schema.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/delivery.py:validate",
+      "tags": ["taskand", "delivery", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "schema"],
+        "properties": {
+          "value": {"type": "object"},
+          "schema": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "adapt_staging_plan",
+      "name": "adapt_staging_plan",
+      "uri": "proc://wellmanifest-taskand/staging/adapt-plan/v1",
+      "desc": "Produce a deterministic, effect-free receipt for a staging plan step.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/plan_adapter.py:adapt_staging_plan",
+      "tags": ["taskand", "staging", "plan"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["plan", "now"],
+        "properties": {
+          "plan": {"type": "object"},
+          "now": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
