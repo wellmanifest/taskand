@@ -23,7 +23,47 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "inputDigest",
+          "evaluatedAt",
+          "subject",
+          "route",
+          "diagnostic",
+          "grantsAuthority",
+          "effects",
+          "materialFileCount",
+          "checkpointDue",
+          "workingTreeDirty",
+          "headPushed",
+          "workingTreePublished",
+          "prMatchesHead",
+          "mergeVerified"
+        ],
+        "properties": {
+          "schema": {"const": "taskand.delivery-decision/v1"},
+          "inputDigest": {"type": "string"},
+          "evaluatedAt": {"type": "string"},
+          "subject": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["string", "number", "boolean", "array", "object", "null"]
+            }
+          },
+          "route": {"type": "string"},
+          "diagnostic": {"type": "string"},
+          "grantsAuthority": {"const": false},
+          "effects": {"type": "array", "items": {"type": "string"}},
+          "materialFileCount": {"type": "integer"},
+          "checkpointDue": {"type": "boolean"},
+          "workingTreeDirty": {"type": "boolean"},
+          "headPushed": {"type": "boolean"},
+          "workingTreePublished": {"type": "boolean"},
+          "prMatchesHead": {"type": "boolean"},
+          "mergeVerified": {"type": "boolean"}
+        }
       }
     },
     {
@@ -44,7 +84,10 @@
         }
       },
       "outputSchema": {
-        "type": "array"
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {"type": "string"}
       }
     },
     {
@@ -106,7 +149,38 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "stepId",
+          "processUri",
+          "environment",
+          "mode",
+          "status",
+          "promotionAllowed",
+          "executed",
+          "effects",
+          "grantsAccess",
+          "grantsAuthority",
+          "inputDigest",
+          "diagnostic"
+        ],
+        "properties": {
+          "schema": {"const": "taskand.staging-step-receipt/v1"},
+          "stepId": {"type": "string"},
+          "processUri": {"type": "string"},
+          "environment": {"const": "staging"},
+          "mode": {"type": "string"},
+          "status": {"type": "string", "enum": ["BLOCKED", "SIMULATED"]},
+          "promotionAllowed": {"type": "boolean"},
+          "executed": {"const": false},
+          "effects": {"type": "array", "items": {"type": "string"}},
+          "grantsAccess": {"const": false},
+          "grantsAuthority": {"const": false},
+          "inputDigest": {"type": "string"},
+          "diagnostic": {"type": "string"}
+        }
       }
     }
   ]
