@@ -1,0 +1,82 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-025",
+  "summary": "Close DockURI outputSchema contracts in operations/dockuri.json for wellmanifest/taskand",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-025/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "685cc2caee7b6957e5f1edf14b4f9e5afe846bdb",
+    "targetBranch": "main",
+    "outcome": "Close all 3 non-closed outputSchema contracts (evaluate_delivery, recovery_route, adapt_staging_plan) in operations/dockuri.json (paired with follow-up application ticket for tests/test_dockuri_manifest.py).",
+    "nonGoals": [
+      "Modifying operations/*.py runtime modules or operation IDs, URIs, and inputSchema contracts.",
+      "Modifying tests/ in this integration ticket.",
+      "Granting execution, dispatch, auto-import, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Tighten only outputSchema definitions in operations/dockuri.json; follow-up application ticket extends tests/test_dockuri_manifest.py.",
+      "components": [
+        {
+          "name": "taskand-dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Close 3 outputSchema definitions in read-only operations/dockuri.json catalog (catalog_only_no_execution_grant, grants_execution_authority: false)."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p test_dockuri_manifest.py -q"
+        ],
+        "evidence": "Existing DockURI live-invocation conformance tests pass with zero regressions and zero skips."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "Governance gate reports GOV-PASS."
+      }
+    ]
+  }
+}
