@@ -67,6 +67,47 @@ class TaskandDockuriManifestTests(unittest.TestCase):
             self.assertTrue(set(op["effects"]).issubset({"pure", "read"}))
             self.assertEqual(op["inputSchema"]["type"], "object")
             self.assertIs(op["inputSchema"]["additionalProperties"], False)
+            self._assert_closed_schema(op["outputSchema"], f"{op['id']}.outputSchema")
+
+    def _assert_closed_schema(self, schema: object, path: str) -> None:
+        self.assertIsInstance(schema, dict, path)
+        assert isinstance(schema, dict)
+        if "const" in schema:
+            return
+        if "enum" in schema:
+            self.assertIsInstance(schema["enum"], list, path)
+            self.assertTrue(schema["enum"], path)
+            return
+        if "anyOf" in schema:
+            self.assertIsInstance(schema["anyOf"], list, path)
+            self.assertTrue(schema["anyOf"], path)
+            for idx, branch in enumerate(schema["anyOf"]):
+                self._assert_closed_schema(branch, f"{path}.anyOf[{idx}]")
+            return
+        schema_type = schema.get("type")
+        if isinstance(schema_type, list):
+            self.assertTrue(schema_type, path)
+            self.assertTrue(all(isinstance(item, str) and item for item in schema_type), path)
+            return
+        self.assertIsInstance(schema_type, str, path)
+        if schema_type == "object":
+            additional = schema.get("additionalProperties")
+            self.assertNotIsInstance(additional, type(None), path)
+            self.assertIsNot(additional, True, path)
+            if "properties" in schema:
+                self.assertIs(additional, False, path)
+                props = schema["properties"]
+                self.assertIsInstance(props, dict, path)
+                self.assertTrue(props, path)
+                for key, value in props.items():
+                    self._assert_closed_schema(value, f"{path}.properties.{key}")
+            else:
+                self._assert_closed_schema(additional, f"{path}.additionalProperties")
+        elif schema_type == "array":
+            self.assertIn("items", schema, path)
+            self._assert_closed_schema(schema["items"], f"{path}.items")
+        else:
+            self.assertIn(schema_type, {"string", "integer", "number", "boolean", "null"}, path)
 
     def test_all_five_runtime_refs_resolve_match_signatures_and_invoke(self) -> None:
         if str(ROOT) not in sys.path:
@@ -111,14 +152,39 @@ class TaskandDockuriManifestTests(unittest.TestCase):
             "retryAfter": None,
         }
         route, diag = resolved["recovery_route"](incident, ts)
+        self.assertEqual(len((route, diag)), 2)
+        self.assertIsInstance(route, str)
+        self.assertIsInstance(diag, str)
         self.assertEqual((route, diag), ("DIAGNOSE_ONLY", "TKD-RECOVERY-UNKNOWN"))
 
         from operations.standard_fixtures import DeliveryAdmissionBase
 
         obs = DeliveryAdmissionBase().observation()
         decision = resolved["evaluate_delivery"](obs, now=obs["observedAt"])
-        self.assertIn("route", decision)
-        self.assertIn("inputDigest", decision)
+        self.assertEqual(decision["schema"], "taskand.delivery-decision/v1")
+        self.assertEqual(
+            set(decision.keys()),
+            {
+                "schema",
+                "inputDigest",
+                "evaluatedAt",
+                "subject",
+                "route",
+                "diagnostic",
+                "grantsAuthority",
+                "effects",
+                "materialFileCount",
+                "checkpointDue",
+                "workingTreeDirty",
+                "headPushed",
+                "workingTreePublished",
+                "prMatchesHead",
+                "mergeVerified",
+            },
+        )
+        self.assertIsInstance(decision["subject"], dict)
+        self.assertIsInstance(decision["effects"], list)
+        self.assertTrue(all(isinstance(item, str) for item in decision["effects"]))
         self.assertIs(decision["grantsAuthority"], False)
 
         digest = "sha256:" + "a" * 64
@@ -137,8 +203,30 @@ class TaskandDockuriManifestTests(unittest.TestCase):
             "evidence": [{"ref": "artifact:sha256:smoke", "sha256": "b" * 64}],
         }
         receipt = resolved["adapt_staging_plan"](plan, now="2026-12-24T08:05:00Z")
+        self.assertEqual(receipt["schema"], "taskand.staging-step-receipt/v1")
+        self.assertEqual(
+            set(receipt.keys()),
+            {
+                "schema",
+                "stepId",
+                "processUri",
+                "environment",
+                "mode",
+                "status",
+                "promotionAllowed",
+                "executed",
+                "effects",
+                "grantsAccess",
+                "grantsAuthority",
+                "inputDigest",
+                "diagnostic",
+            },
+        )
+        self.assertEqual(receipt["environment"], "staging")
+        self.assertIn(receipt["status"], {"BLOCKED", "SIMULATED"})
         self.assertEqual(receipt["status"], "SIMULATED")
         self.assertIs(receipt["executed"], False)
+        self.assertIs(receipt["grantsAccess"], False)
         self.assertIs(receipt["grantsAuthority"], False)
 
 
